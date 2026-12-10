@@ -1,47 +1,64 @@
 import { Suspense, type ReactNode } from "react";
+import Link from "next/link";
+import { Plus } from "lucide-react";
 import { GamesHomeMap, GamesHomeWidget } from "@/components/games/home-widget";
 import { PredictionsHomeWidget } from "@/components/predictions/home-widget";
 import { TicketsHomeWidget } from "@/components/tickets/home-widget";
 import { GearAndClipsHomeWidget } from "@/components/marketplace/gear-and-clips-widget";
+import { buttonClasses } from "@/components/ui/button";
+import { NEW_GAME_HREF } from "@/lib/nav";
 
 export const dynamic = "force-dynamic";
 
-function Skeleton({ className = "" }: { className?: string }) {
-  return (
-    <div
-      className={`h-full min-h-64 animate-pulse rounded-xl border border-gray-200 bg-white shadow-card ${className}`}
-      aria-hidden="true"
-    />
-  );
+function Skeleton() {
+  return <div className="min-h-48 animate-pulse rounded-2xl border border-gray-200 bg-white shadow-card" aria-hidden="true" />;
 }
 
-/** Grid cell: stretches its card to the row height and streams in on its own. */
-function Cell({ className, children }: { className: string; children: ReactNode }) {
+function Cell({ children }: { children: ReactNode }) {
   return (
-    <div className={`min-w-0 [&>section]:h-full ${className}`}>
+    <div className="min-w-0">
       <Suspense fallback={<Skeleton />}>{children}</Suspense>
     </div>
   );
 }
 
+function Composer() {
+  return (
+    <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-card">
+      <p className="text-base font-semibold text-gray-900">What’s the game?</p>
+      <p className="mt-1 text-sm text-gray-600">Post a pickup game. Texas sees it on the map.</p>
+      <Link href={NEW_GAME_HREF} className={buttonClasses("primary", "md", "mt-3")}>
+        <Plus className="size-5" /> Armar un Fulbo
+      </Link>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-      <Cell className="order-1 lg:order-2 lg:col-span-6">
-        <GamesHomeWidget />
-      </Cell>
-      <Cell className="order-2 lg:order-1 lg:col-span-6">
-        <GamesHomeMap />
-      </Cell>
-      <Cell className="order-3 lg:col-span-4">
-        <PredictionsHomeWidget />
-      </Cell>
-      <Cell className="order-4 lg:col-span-4">
-        <TicketsHomeWidget />
-      </Cell>
-      <Cell className="order-5 md:col-span-2 lg:col-span-4">
-        <GearAndClipsHomeWidget />
-      </Cell>
+    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <div className="order-1 flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
+        <Composer />
+        <Cell>
+          <GamesHomeMap />
+        </Cell>
+        <Cell>
+          <GamesHomeWidget />
+        </Cell>
+      </div>
+      <aside className="order-2 flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-1">
+        <Cell>
+          <PredictionsHomeWidget />
+        </Cell>
+        <Cell>
+          <TicketsHomeWidget />
+        </Cell>
+      </aside>
+      <div className="order-3 min-w-0 lg:col-start-1">
+        <Cell>
+          <GearAndClipsHomeWidget />
+        </Cell>
+      </div>
     </div>
   );
 }

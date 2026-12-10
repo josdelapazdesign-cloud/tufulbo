@@ -14,7 +14,7 @@ export function Card({
   return (
     <section
       className={clsx(
-        "rounded-xl border shadow-card",
+        "rounded-2xl border shadow-card",
         tone === "white" ? "border-gray-200 bg-white" : "border-gold/25 bg-cream",
         className,
       )}
@@ -48,7 +48,7 @@ export function CardHeader({
       </h2>
       {action ??
         (href ? (
-          <Link href={href} className="text-sm text-gray-500 hover:text-brand-dark">
+          <Link href={href} className="text-sm font-medium text-gray-500 hover:text-brand-dark">
             {linkLabel}
           </Link>
         ) : null)}
